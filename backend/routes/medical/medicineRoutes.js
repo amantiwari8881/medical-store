@@ -2,7 +2,10 @@ const express = require("express");
 const router = express.Router();
 const multer = require("multer");
 const xlsx = require("xlsx");
-const Medicine = require("../models/Medicine");
+
+
+const Medicine = require("../../models/medical/Medicine");
+const { protect, ownerOnly } = require("../../middleware/authMiddleware");
 
 // Multer setup: file ko server par save karne ke bajaye memory (RAM) mein rakhega
 const storage = multer.memoryStorage();
@@ -32,7 +35,7 @@ router.get("/", async (req, res) => {
 });
 
 // 2. SINGLE ADD (Ek medicine add karna)
-router.post("/", async (req, res) => {
+router.post("/", protect, ownerOnly, async (req, res) => {
   try {
     const medicine = await Medicine.create(req.body);
     res.status(201).json({ message: "Medicine added successfully!", medicine });
@@ -42,7 +45,7 @@ router.post("/", async (req, res) => {
 });
 
 // 3. BULK ADD (Ek sath kai medicines add karna)
-router.post("/bulk", async (req, res) => {
+router.post("/bulk", protect, ownerOnly, async (req, res) => {
   try {
     const medicinesArray = req.body; // Expecting an array of medicine objects
 
@@ -61,7 +64,7 @@ router.post("/bulk", async (req, res) => {
 });
 
 // 4. EXCEL / CSV UPLOAD (Excel file se saari medicines add karna)
-router.post("/upload", upload.single("file"), async (req, res) => {
+router.post("/upload-excel", protect, ownerOnly, upload.single("file"), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ message: "Please upload an Excel or CSV file." });
@@ -121,7 +124,7 @@ router.post("/upload", upload.single("file"), async (req, res) => {
 });
 
 // 5. UPDATE MEDICINE (Edit)
-router.put("/:id", async (req, res) => {
+router.put("/:id", protect, ownerOnly, async (req, res) => {
   try {
     const updated = await Medicine.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
@@ -139,7 +142,7 @@ router.put("/:id", async (req, res) => {
 });
 
 // 6. DELETE MEDICINE
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", protect, ownerOnly, async (req, res) => {
   try {
     const deleted = await Medicine.findByIdAndDelete(req.params.id);
 

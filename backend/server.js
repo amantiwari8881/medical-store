@@ -3,14 +3,21 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 require("dotenv").config();
 
+const medicineRoutes = require("./routes/medical/medicineRoutes");
+const authRoutes = require("./routes/authRoutes");
+const billRoutes = require("./routes/medical/billRoutes");
+
 const app = express();
 
 // Middlewares
 app.use(cors());
 app.use(express.json());
 
-const medicineRoutes = require("./routes/medicineRoutes");
+// Routes
 app.use("/api/medicines", medicineRoutes);
+app.use("/api/auth", authRoutes);
+
+app.use("/api/bills", billRoutes);
 
 // MongoDB Connection
 mongoose

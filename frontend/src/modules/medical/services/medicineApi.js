@@ -1,37 +1,33 @@
-import api from "../../../services/api";
+import axios from "axios";
 
-// 1. Saari medicines laana (optional search ke sath)
-export const getMedicines = (search = "") => {
-  return api.get("/medicines", {
-    params: search ? { search } : {},
-  });
-};
+const API = axios.create({
+  baseURL: "http://localhost:5000/api/medicines",
+});
 
-// 2. Single medicine add karna
-export const addMedicine = (data) => {
-  return api.post("/medicines", data);
-};
+// Har request ke sath JWT token bhejne ke liye
+API.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
 
-// 3. Bulk medicines add karna (array)
-export const addBulkMedicines = (medicinesArray) => {
-  return api.post("/medicines/bulk", medicinesArray);
-};
+export const getMedicines = (search = "") =>
+  API.get(search ? `/?search=${encodeURIComponent(search)}` : "/");
 
-// 4. Excel / CSV file upload karna
+export const addMedicine = (data) => API.post("/", data);
+
+export const addBulkMedicines = (data) => API.post("/bulk", data);
+
 export const uploadMedicinesExcel = (file) => {
   const formData = new FormData();
   formData.append("file", file);
-  return api.post("/medicines/upload", formData, {
+  return API.post("/upload-excel", formData, {
     headers: { "Content-Type": "multipart/form-data" },
   });
 };
 
-// 5. Medicine update karna
-export const updateMedicine = (id, data) => {
-  return api.put(`/medicines/${id}`, data);
-};
+export const updateMedicine = (id, data) => API.put(`/${id}`, data);
 
-// 6. Medicine delete karna
-export const deleteMedicine = (id) => {
-  return api.delete(`/medicines/${id}`);
-};
+export const deleteMedicine = (id) => API.delete(`/${id}`);
