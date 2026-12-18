@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
+import Store from "./modules/medical/pages/Store";
 import Medicines from "./modules/medical/pages/Medicines";
 import AddMedicine from "./modules/medical/pages/AddMedicine";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   const linkStyle = ({ isActive }) => ({
@@ -15,7 +17,6 @@ function App() {
 
   return (
     <BrowserRouter>
-      {/* Common Top Navbar (ERP ke har module ke liye) */}
       <nav
         style={{
           background: "var(--color-card-bg)",
@@ -37,21 +38,33 @@ function App() {
           <div style={{ fontWeight: 700, fontSize: "1.15rem", color: "var(--color-primary)" }}>
             MedERP
           </div>
-          <div style={{ display: "flex", gap: "0.5rem" }}>
+          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+
             <NavLink to="/" style={linkStyle} end>
-              Medicines
+              Store (User)
             </NavLink>
-            <NavLink to="/add" style={linkStyle}>
+
+            <NavLink to="/admin/dashboard" style={linkStyle}>
+              Dashboard
+            </NavLink>
+
+            <NavLink to="/admin" style={linkStyle} end>
+              Inventory (Owner)
+            </NavLink>
+
+            <NavLink to="/admin/add" style={linkStyle}>
               + Add Medicine
             </NavLink>
+
           </div>
         </div>
       </nav>
 
-      {/* Pages */}
       <Routes>
-        <Route path="/" element={<Medicines />} />
-        <Route path="/add" element={<AddMedicine />} />
+        <Route path="/" element={<Store />} />
+        <Route path="/admin" element={<Medicines />} />
+        <Route path="/admin/add" element={<AddMedicine />} />
+        <Route path="/admin/dashboard" element={<Dashboard />} />
       </Routes>
     </BrowserRouter>
   );
