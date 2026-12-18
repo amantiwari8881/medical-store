@@ -1,0 +1,93 @@
+/* Global Theme Variables — Ek jagah badlein, poori website change hogi */
+:root {
+  --color-primary: #0f766e;      /* Main brand/button color */
+  --color-primary-hover: #115e59;
+  --color-heading: #1e293b;      /* Saari headings ka color */
+  --color-text: #475569;         /* Normal text ka color */
+  --color-muted: #64748b;        /* Secondary / subtitle text */
+  --color-bg: #f8fafc;           /* Page background */
+  --color-card-bg: #ffffff;      /* Card ka background */
+  --color-border: #e2e8f0;       /* Borders */
+  --color-danger: #dc2626;       /* Delete / Side-effects warning */
+  --radius-card: 12px;           /* Card corner radius */
+  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* Reusable Page Heading */
+.page-heading {
+  margin-bottom: 1.5rem;
+}
+
+.page-heading h1 {
+  color: var(--color-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.page-heading p {
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+}
+
+/* Reusable Card */
+.medicine-card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.medicine-card h3 {
+  color: var(--color-heading);
+  font-size: 1.1rem;
+}
+
+.medicine-meta {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.medicine-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.medicine-side-effects {
+  font-size: 0.85rem;
+  color: var(--color-danger);
+  background: #fef2f2;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+}
+
+/* Reusable Grid */
+.medicine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
