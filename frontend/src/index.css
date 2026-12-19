@@ -91,3 +91,54 @@ body {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1.25rem;
 }
+
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .printable-invoice,
+  .printable-invoice * {
+    visibility: visible;
+  }
+
+  .printable-invoice {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0.5rem !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+
+/* Smooth Accordion Slide Animation */
+.accordion-content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.25s ease;
+}
+
+.accordion-content.open {
+  max-height: 300px; /* submenu ki max height */
+  opacity: 1;
+}
+
+.accordion-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.accordion-arrow.open {
+  transform: rotate(90deg);
+}

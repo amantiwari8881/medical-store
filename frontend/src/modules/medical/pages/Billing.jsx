@@ -470,6 +470,7 @@ function Billing() {
       {/* PRINTABLE INVOICE PREVIEW */}
       {generatedBill && (
         <div
+          className="printable-invoice"
           style={{
             background: "#fff",
             border: "2px solid #222",
@@ -537,7 +538,7 @@ function Billing() {
             </p>
           )}
 
-          <div style={{ textAlign: "center", marginTop: "1rem" }}>
+          <div className="no-print" style={{ textAlign: "center", marginTop: "1rem" }}>
             <button
               onClick={() => window.print()}
               style={{

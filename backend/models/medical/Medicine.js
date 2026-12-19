@@ -7,6 +7,16 @@ const medicineSchema = new mongoose.Schema(
       required: [true, "Medicine name is required"],
       trim: true,
     },
+    strength: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    form: {
+      type: String,
+      trim: true,
+      default: "Tablet",
+    },
     salt: {
       type: String,
       trim: true,
@@ -21,6 +31,11 @@ const medicineSchema = new mongoose.Schema(
       type: String,
       trim: true,
       default: "General",
+    },
+    batchNumber: {
+      type: String,
+      trim: true,
+      default: "",
     },
     price: {
       type: Number,
